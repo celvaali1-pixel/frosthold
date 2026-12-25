@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a1726">
+<title>قلعة الصقيع</title>
+<meta name="description" content="لعبة بناء مدينة في الصقيع: فرن، ناجين، موارد، وجنود بيصدّوا موجات الصقيع.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="glow-top" aria-hidden="true"></div>
+
+<div id="app">
+  <header class="hud">
+    <div class="hud-top">
+      <div class="brand">
+        <div class="crest" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11"/><path d="M16 9.5l3 3M16 9.5l-3 3M16 22.5l3-3M16 22.5l-3-3"/></g></svg>
+        </div>
+        <div class="brand-txt">
+          <b>قلعة الصقيع</b>
+          <small id="seasonLine">اليوم ١ · الفرن مستوى ١</small>
+        </div>
+      </div>
+      <div class="hud-btns">
+        <button id="btnSound" class="icon-btn" aria-label="الصوت">🔊</button>
+        <button id="btnHelp" class="icon-btn" aria-label="طريقة اللعب">؟</button>
+      </div>
+    </div>
+
+    <div class="res-row" id="resRow"></div>
+
+    <div class="meter-row">
+      <div class="warm-meter" id="warmMeter">
+        <div class="warm-top"><span>دفء المدينة</span><b id="warmTxt">١٠٠٪</b></div>
+        <div class="warm-track"><i class="warm-mask" id="warmFill"></i></div>
+      </div>
+      <div class="wave-chip" id="waveChip">
+        <span class="wv-ico" id="wvIco"></span>
+        <span class="wv-txt"><b id="waveNum">الموجة ١</b><small id="waveTime">٢:٠٠</small></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="scene" id="scene">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="ridge"></div>
+    <div class="plateau" id="plateau">
+      <svg class="wall-ring" id="wallRing" viewBox="0 0 360 420" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cfe9ff"/><stop offset="1" stop-color="#6f9fc4"/>
+          </linearGradient>
+        </defs>
+        <rect x="10" y="10" width="340" height="400" rx="46" fill="none" stroke="url(#wallG)" stroke-width="9" opacity=".55"/>
+        <rect x="10" y="10" width="340" height="400" rx="46" fill="none" stroke="#eaf7ff" stroke-width="2" opacity=".35" stroke-dasharray="14 10"/>
+      </svg>
+      <div class="snow-pile p1"></div><div class="snow-pile p2"></div><div class="snow-pile p3"></div>
+      <div class="ring" id="ring"></div>
+      <button class="furnace-tile" id="furnaceTile" aria-label="الفرن"></button>
+      <button class="wall-badge" id="wallBadge"><span id="wallIco"></span><span>السور</span><b id="wallLv">٢</b></button>
+      <div class="hint" id="hintLine"></div>
+      <div class="wave-card" id="waveCard">
+        <div class="wc-side"><small>هجومهم</small><b id="wcAtk">٠</b></div>
+        <div class="wc-track"><i id="wcBar"></i></div>
+        <div class="wc-side"><small>دفاعك</small><b id="wcDef">٠</b></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="dock">
+    <button class="act act-warm" id="btnWarm">
+      <span class="act-ico" id="icoFire"></span>
+      <span class="act-txt"><b>ولّع الفرن</b><small id="warmCost">١٥ فحم · +٣٠ دفء</small></span>
+    </button>
+    <button class="act act-army" id="btnArmy">
+      <span class="act-ico" id="icoSword"></span>
+      <span class="act-txt"><b>الجيش</b><small id="armyTxt">٣ جنود</small></span>
+    </button>
+    <button class="act act-people" id="btnPeople">
+      <span class="act-ico" id="icoPeople"></span>
+      <span class="act-txt"><b>الناجين</b><small id="peopleTxt">٤/٤</small></span>
+    </button>
+  </footer>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+  <div class="sheet-back" id="sheetBack"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="battle" id="battle" aria-hidden="true">
+  <canvas id="battleCanvas"></canvas>
+  <div class="battle-top">
+    <div class="battle-wave" id="battleWave">الموجة ١</div>
+    <div class="battle-vs">
+      <div class="vs-side"><small>دفاعك</small><b id="vsDef">٠</b></div>
+      <div class="vs-mid">ضد</div>
+      <div class="vs-side"><small>الهجوم</small><b id="vsAtk">٠</b></div>
+    </div>
+  </div>
+  <div class="battle-result" id="battleResult"></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="battle.js"></script>
+<script src="sheets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
