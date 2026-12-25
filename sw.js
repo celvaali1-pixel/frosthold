@@ -1,4 +1,4 @@
-const VER = 'frosthold-2026-12-25-1';
+const VER = 'frosthold-2026-12-25-2';
 const ASSETS = ['./','index.html','style.css','data.js','art.js','battle.js','sheets.js','app.js','Cairo.woff2','icon-192.png','icon-512.png','manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()).catch(()=>{}));

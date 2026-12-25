@@ -38,7 +38,7 @@ const TUNE = {
   prodPerMin: { meat: 9, wood: 11, coal: 6, iron: 4 },
   prodLevelBonus: 0.12,
   foodPerSurvivor: 0.25,          // لحمة/دقيقة لكل ناجى
-  warmDrainBase: 0.30,            // دفء/ثانية عند فرن 1
+  warmDrainBase: 0.26,            // دفء/ثانية عند فرن 1
   warmDrainPerLevel: 0.021,
   coalBurn: 15,
   warmPerBurn: 30,

@@ -191,6 +191,7 @@ function buildRing() {
 function buildFurnace() {
   const f = $('furnaceTile');
   f.innerHTML = `<div class="fx-glow"></div>
+    <div class="fx-embers"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="fx-body">${ART.furnace()}<div class="fx-badge" id="fxBadge">١</div></div>
     <div class="fx-meta"><b>الفرن</b><small id="fxLv">مستوى ١</small></div>
     <div class="fx-prog" id="fxProg" style="display:none"><i></i></div>`;
@@ -345,6 +346,12 @@ function tick() {
   }
 
   // الموجة
+  const left = (S.waveAt - now) / 1000;
+  if (!S.over && !battleActive && left < 10 && left > 0 && !S.warned) {
+    S.warned = true;
+    toast('الموجة ' + ar(S.wave) + ' جاية بعد ' + ar(Math.round(left)) + ' ثانية', 'bad');
+    sfx('warn');
+  }
   if (!S.over && !battleActive && now >= S.waveAt) {
     startWave();
   }
@@ -470,6 +477,7 @@ function resolveWave(r) {
     sfx('bad');
   }
   S.wave++;
+  S.warned = false;
   S.waveAt = Date.now() + TUNE.waveGap * 1000;
   if (S.wave >= 3 && !S.hero) { S.hero = true; toast('وصل القائد سيف — دفاع +١٢٪', 'good'); }
   if (S.hp <= 0) { gameOver(); }

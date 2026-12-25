@@ -177,7 +177,7 @@ function openHelp(first) {
       </ol>
       <div class="note">التقدم بيتحفظ على تليفونك، واللعبة بتشتغل من غير نت بعد أول فتحة.</div>
       <button class="btn" onclick="closeSheet()">${first ? 'يلا نبدأ' : 'تمام'}</button>
-      <div class="note" style="text-align:center;opacity:.5">نسخة ${ar(BUILD.replace(/[^0-9]/g, '').slice(-6))}</div>
+      <div class="note" style="text-align:center;opacity:.45">نسخة ١ · ٢٥ ديسمبر ٢٠٢٦</div>
     </div>`;
   openSheet(html, 'help');
 }
