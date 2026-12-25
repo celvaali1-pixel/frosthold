@@ -12,7 +12,7 @@ html, body {
 }
 #app {
   height: 100vh; height: 100dvh; display: flex; flex-direction: column;
-  padding-top: env(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top, 0px); overflow: hidden;
 }
 
 /* ================= الشريط العلوي ================= */
@@ -77,18 +77,21 @@ html, body {
 
 /* ================= لوحة التطوير ================= */
 #dock {
-  padding: 8px 10px calc(9px + env(safe-area-inset-bottom));
+  flex: 0 0 auto;
+  padding: 9px 10px calc(15px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(#f4fbff, #dceefb);
   box-shadow: 0 -4px 16px rgba(40,90,130,.16), inset 0 2px 0 rgba(255,255,255,.8);
   position: relative; z-index: 6;
 }
 #cards {
-  display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
-  padding: 2px 2px 4px; scrollbar-width: none;
+  display: flex; align-items: flex-start; gap: 8px;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+  padding: 2px 2px 6px; scrollbar-width: none;
 }
 #cards::-webkit-scrollbar { display: none; }
 .card {
-  flex: 0 0 118px; border-radius: 15px; padding: 0 0 8px; overflow: hidden;
+  flex: 0 0 118px; scroll-snap-align: start; border-radius: 15px; padding: 0 0 9px; overflow: hidden;
   background: linear-gradient(#ffffff, #f2f8fd);
   border: 1.5px solid #cbe2f2;
   box-shadow: 0 3px 0 #c2d8e8, 0 6px 14px rgba(40,90,130,.14);

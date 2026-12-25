@@ -48,7 +48,7 @@ const Scene = (() => {
         [cx - 186 * s, cy - 24 * s]
       ],
       machine: { x: cx - 76 * s, y: cy + 10 * s },
-      pile: { x: cx - 2 * s, y: cy + 44 * s },
+      pile: { x: cx - 22 * s, y: cy + 56 * s },
       fire: { x: cx + 118 * s, y: cy + 150 * s },
       crates: { x: cx + 92 * s, y: cy - 122 * s },
       angler: { x: cx - 158 * s, y: cy + 196 * s },
@@ -392,9 +392,6 @@ const Scene = (() => {
     shadow(g, x + 16 * s, y + 16 * s, 74 * s, 24 * s, .34);
     const bw = 84 * s, bh = 66 * s, bx = x - 42 * s, by = y - 92 * s;
 
-    // قاعدة معدنية
-    poly(g, [[bx + 2 * s, y - 2 * s], [x + 8 * s, y + 10 * s], [bx + bw + 2 * s, y - 4 * s], [bx + bw - 6 * s, y - 16 * s]], '#6d8499');
-    poly(g, [[bx + 2 * s, y - 2 * s], [x + 8 * s, y + 10 * s], [x + 8 * s, y + 15 * s], [bx + 2 * s, y + 3 * s]], '#4f6377');
 
     // جسم
     poly(g, [[bx + bw, by], [bx + bw + 20 * s, by + 13 * s], [bx + bw + 20 * s, by + bh - 2 * s], [bx + bw, by + bh]], C.metE);
@@ -457,15 +454,18 @@ const Scene = (() => {
 
     // سير ناقل
     const by2 = y - 30 * s;
-    g.fillStyle = '#22323f'; rr(g, x - 10 * s, by2, 82 * s, 15 * s, 7 * s); g.fill();
-    g.fillStyle = '#3d5367'; rr(g, x - 8 * s, by2 + 2 * s, 78 * s, 6 * s, 3 * s); g.fill();
+    g.fillStyle = '#22323f'; rr(g, x - 40 * s, by2, 76 * s, 14 * s, 7 * s); g.fill();
+    g.fillStyle = '#3d5367'; rr(g, x - 38 * s, by2 + 2 * s, 72 * s, 5.5 * s, 3 * s); g.fill();
     const off = (el * (st.machLvl >= 2 ? 52 : 34)) % 12;
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 6; i++) {
       g.fillStyle = '#5d7a92';
-      rr(g, x - 7 * s + ((i * 11 * s + off * s) % (74 * s)), by2 + 3 * s, 6 * s, 7 * s, 3 * s); g.fill();
+      rr(g, x - 37 * s + ((i * 11 * s + off * s) % (68 * s)), by2 + 3 * s, 6 * s, 6.5 * s, 3 * s); g.fill();
     }
-    // فتحة خروج
-    g.fillStyle = '#0e1c26'; rr(g, x + 60 * s, by2 - 6 * s, 18 * s, 24 * s, 5 * s); g.fill();
+    // فتحة خروج ملتحمة بالجسم
+    g.fillStyle = '#16232e';
+    poly(g, [[x + 34 * s, by2 - 5 * s], [x + 50 * s, by2 - 2 * s], [x + 50 * s, by2 + 13 * s], [x + 34 * s, by2 + 10 * s]], '#16232e');
+    g.fillStyle = 'rgba(0,0,0,.35)';
+    rr(g, x + 36 * s, by2 + 1 * s, 12 * s, 7 * s, 3 * s); g.fill();
     // لمبة
     const on = st.machRun > 0;
     if (on) {
@@ -478,9 +478,16 @@ const Scene = (() => {
     g.fillStyle = 'rgba(255,255,255,.7)';
     g.beginPath(); g.arc(x + 38.5 * s, by + 50 * s, 1.6 * s, 0, 6.2832); g.fill();
 
-    // مكبس متحرك
-    const pist = on ? Math.sin(el * 14) * 3 * s : 0;
-    g.fillStyle = '#c2d7e8'; rr(g, bx + bw - 26 * s, by + bh - 18 * s + pist, 14 * s, 14 * s, 3 * s); g.fill();
+    // عجلة سير دوّارة
+    const wa = el * (on ? 6 : .8);
+    g.fillStyle = '#2b3f52'; g.beginPath(); g.arc(x - 40 * s, by2 + 7 * s, 8.5 * s, 0, 6.2832); g.fill();
+    g.fillStyle = '#9fb8cc'; g.beginPath(); g.arc(x - 40 * s, by2 + 7 * s, 5.2 * s, 0, 6.2832); g.fill();
+    g.strokeStyle = '#3f5568'; g.lineWidth = 1.6 * s;
+    for (let i = 0; i < 3; i++) {
+      const a2 = wa + i * 2.094;
+      g.beginPath(); g.moveTo(x - 40 * s, by2 + 7 * s);
+      g.lineTo(x - 40 * s + Math.cos(a2) * 5 * s, by2 + 7 * s + Math.sin(a2) * 5 * s); g.stroke();
+    }
   }
 
   /* ---------------- نار وبراميل ---------------- */
@@ -636,20 +643,20 @@ const Scene = (() => {
     const p = P.pile, s = K;
     if (n <= 0) return;
     const shown = Math.min(n, 20);
-    const grow = Math.min(1.08, .82 + shown / 18);
-    shadow(g, p.x + 2 * s, p.y + 8 * s, 46 * s * grow, 15 * s * grow, .3);
-    const hg = g.createRadialGradient(p.x - 8 * s, p.y - 22 * s, 3, p.x, p.y - 4 * s, 44 * s * grow);
+    const grow = Math.min(1.24, .92 + shown / 15);
+    shadow(g, p.x + 2 * s, p.y + 9 * s, 54 * s * grow, 17 * s * grow, .32);
+    const hg = g.createRadialGradient(p.x - 9 * s, p.y - 26 * s, 3, p.x, p.y - 5 * s, 52 * s * grow);
     hg.addColorStop(0, '#ffc48b'); hg.addColorStop(.55, '#ff9a4d'); hg.addColorStop(1, '#d9560f');
     g.fillStyle = hg;
-    g.beginPath(); g.ellipse(p.x, p.y - 4 * s, 38 * s * grow, 19 * s * grow, 0, 0, 6.2832); g.fill();
+    g.beginPath(); g.ellipse(p.x, p.y - 5 * s, 45 * s * grow, 23 * s * grow, 0, 0, 6.2832); g.fill();
     let k = 0;
     for (let row = 0; row < 5 && k < shown; row++) {
       const cnt = Math.min(5 - row, shown - k);
       for (let c = 0; c < cnt; c++) {
-        const px = p.x - (5 - row) * 9 * s + (c + (5 - cnt - row) / 2) * 18 * s;
-        const py = p.y + 4 * s - row * 11 * s;
+        const px = p.x - (5 - row) * 10.5 * s + (c + (5 - cnt - row) / 2) * 21 * s * grow;
+        const py = p.y + 5 * s - row * 13 * s * grow;
         g.save(); g.translate(px, py); g.rotate(-.35 + (k % 3) * .18);
-        fishShape(g, 0, 0, (19 + (k % 3) * 2) * s, k % 2 ? C.fishB : C.fishA, k % 2 ? C.fishC : C.fishB);
+        fishShape(g, 0, 0, (19 + (k % 3) * 2.2) * s * grow, k % 2 ? C.fishB : C.fishA, k % 2 ? C.fishC : C.fishB);
         g.restore();
         k++;
       }
@@ -958,7 +965,7 @@ const Scene = (() => {
     drawFence(g, P.yard[1], P.yard[2], 11, 42 * K, 1);
     drawFence(g, P.yard[2], P.yard[3], 11, 40 * K, 3);
 
-    if (st.fillets > 0) drawTag(g, P.pile.x + 6 * K, P.pile.y - 80 * K, K, '+' + (st.fillets * Game.fishValue()), '#54d98c');
+    if (st.fillets > 0) drawTag(g, P.pile.x + 8 * K, P.pile.y - 92 * K, K, '+' + (st.fillets * Game.fishValue()), '#54d98c');
 
     drawFx(g, dt, el);
 
