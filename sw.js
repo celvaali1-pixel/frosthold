@@ -1,5 +1,5 @@
-const VER = 'frosthold-2026-12-25-13';
-const ASSETS = ['./','index.html','style.css?v=36','scene.js?v=36','game.js?v=36','Cairo.woff2','icon-192.png','icon-512.png','manifest.webmanifest'];
+const VER = 'frosthold-2026-12-25-14';
+const ASSETS = ['./','index.html','style.css?v=37','scene.js?v=37','game.js?v=37','Cairo.woff2','icon-192.png','icon-512.png','manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   // cache:'reload' عشان نجيب الملفات من الشبكة مش من كاش المتصفح (جيت هاب بيعمل كاش 10 دقايق)
@@ -11,7 +11,8 @@ self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
       .then(keys => {
-        const old = keys.filter(k => k !== VER);
+        // نمسح كاش اللعبة بس — الـ Cache Storage مشترك على مستوى الـ origin
+        const old = keys.filter(k => k.indexOf('frosthold-') === 0 && k !== VER);
         return Promise.all(old.map(k => caches.delete(k))).then(() => old.length > 0);
       })
       .then(hadOld => self.clients.claim().then(() => hadOld))
@@ -29,10 +30,10 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
+    caches.open(VER).then(c => c.match(req)).then(hit => hit || fetch(req).then(res => {
       const copy = res.clone();
       caches.open(VER).then(c => c.put(req, copy)).catch(() => { });
       return res;
-    }).catch(() => caches.match('index.html')))
+    }).catch(() => caches.open(VER).then(c => c.match('index.html'))))
   );
 });
