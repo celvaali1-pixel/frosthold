@@ -37,18 +37,18 @@ const Scene = (() => {
     P = {
       yard: [
         [cx + 4 * s, cy - 208 * s],
-        [cx + 268 * s, cy - 24 * s],
-        [cx + 54 * s, cy + 246 * s],
-        [cx - 214 * s, cy - 24 * s]
+        [cx + 162 * s, cy - 26 * s],
+        [cx + 40 * s, cy + 244 * s],
+        [cx - 162 * s, cy - 26 * s]
       ],
-      machine: { x: cx - 58 * s, y: cy + 26 * s },
-      pile: { x: cx + 38 * s, y: cy + 92 * s },
-      fire: { x: cx - 122 * s, y: cy + 118 * s },
-      crates: { x: cx + 156 * s, y: cy - 104 * s },
-      angler: { x: cx - 148 * s, y: cy + 268 * s },
+      machine: { x: cx - 50 * s, y: cy + 22 * s },
+      pile: { x: cx + 30 * s, y: cy + 102 * s },
+      fire: { x: cx - 104 * s, y: cy + 116 * s },
+      crates: { x: cx + 88 * s, y: cy - 122 * s },
+      angler: { x: cx - 132 * s, y: cy + 196 * s },
       queue: []
     };
-    const q = [[96, -56], [106, 6], [110, 68], [104, 130], [92, 190]];
+    const q = [[86, -64], [98, -4], [102, 56], [96, 110], [86, 152]];
     for (let i = 0; i < 5; i++) P.queue.push({ x: cx + q[i][0] * s, y: cy + q[i][1] * s });
 
     hits = [
@@ -452,6 +452,18 @@ const Scene = (() => {
     fence(g, P.yard[0], P.yard[3], 12, 42 * K);
     drawCrates(g);
     drawFire(g, el);
+    (function rod() {
+      const a = P.angler, q = K;
+      g.strokeStyle = '#8a5b3a'; g.lineWidth = 2.8 * q; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(a.x + 14 * q, a.y - 42 * q);
+      g.quadraticCurveTo(a.x + 44 * q, a.y - 74 * q, a.x + 58 * q, a.y - 40 * q); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.3 * q;
+      g.beginPath(); g.moveTo(a.x + 58 * q, a.y - 40 * q); g.lineTo(a.x + 62 * q, a.y + 16 * q); g.stroke();
+      g.fillStyle = '#ff8a3d';
+      g.beginPath(); g.ellipse(a.x + 62 * q, a.y + 20 * q, 6 * q, 3 * q, .3, 0, 6.2832); g.fill();
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.ellipse(a.x + 62 * q, a.y + 20 * q, 2 * q, 1 * q, .3, 0, 6.2832); g.fill();
+    })();
     drawSurvivor(g, P.angler.x, P.angler.y, K * 1.2, false, el, 1);
     drawMachine(g, el);
     drawPile(g, Game.state.fillets);
@@ -464,7 +476,7 @@ const Scene = (() => {
     for (let i = 0; i < 5; i++) {
       const q = Game.state.queue[i]; if (!q || !q.need) continue;
       const p = P.queue[i];
-      bubble(g, p.x - 56 * K, p.y - 74 * K, K * 0.9, el);
+      bubble(g, p.x - 60 * K, p.y - 80 * K, K * 1.06, el);
     }
     fence(g, P.yard[1], P.yard[2], 11, 42 * K);
     fence(g, P.yard[2], P.yard[3], 11, 40 * K);
