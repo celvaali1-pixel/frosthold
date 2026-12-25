@@ -3,7 +3,7 @@
 const Game = (() => {
   const KEY = 'frostyard.v2';
   const state = {
-    raw: 2, fillets: 8, coins: 60, level: 1, served: 0,
+    raw: 2, fillets: 12, coins: 60, level: 1, served: 0,
     queue: [], machineOn: false, hint: true, mute: false, t: 0
   };
   let autoT = 0, saveT = 0;
@@ -99,12 +99,12 @@ const Game = (() => {
     if (!el.coins) return;
     el.coins.textContent = fmt(state.coins);
     el.fish.textContent = fmt(state.fillets);
-    el.raw.textContent = fmt(state.raw);
     el.level.textContent = state.level;
+    el.served.textContent = fmt(state.served);
     const cost = upgradeCost();
     el.upBtn.textContent = state.coins >= cost ? 'طوّر الماكينة · ' + fmt(cost) : 'طوّر الماكينة · ' + fmt(cost);
     el.upBtn.classList.toggle('can', state.coins >= cost);
-    el.rawWrap.classList.toggle('empty', state.raw <= 0);
+
   }
   function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n); }
 
@@ -151,7 +151,7 @@ const Game = (() => {
       raw: document.getElementById('raw'),
       level: document.getElementById('level'),
       upBtn: document.getElementById('upBtn'),
-      rawWrap: document.getElementById('rawWrap')
+      served: document.getElementById('served')
     };
     document.getElementById('upBtn').addEventListener('click', upgrade);
     const m = document.getElementById('muteBtn');

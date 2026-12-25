@@ -29,11 +29,11 @@ html, body {
 .pill {
   display: flex; align-items: center; gap: 5px;
   padding: 5px 11px 5px 9px; border-radius: 999px;
-  font-weight: 900; font-size: 15px; color: #123a52;
+  font-weight: 900; font-size: 16px; color: #123a52;
   background: #eaf6ff; border: 2px solid #cfe9f9;
   min-width: 0;
 }
-.pill .ic { font-size: 15px; line-height: 1; }
+.pill .ic { width: 19px; height: 19px; display: block; flex: none; }
 .pill.coins { background: #fff6d9; border-color: #ffe08a; color: #8a5a00; }
 .pill.fish { background: #fff0e6; border-color: #ffd0ad; color: #a5400d; }
 .pill.raw { background: #eef4ff; border-color: #cfe0ff; color: #24478f; }
