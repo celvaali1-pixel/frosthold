@@ -304,5 +304,14 @@ const Game = (() => {
 
 window.addEventListener('DOMContentLoaded', () => Game.init());
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+  window.addEventListener('load', () => {
+    // السيرفس وركر الجديد هو اللي بيعيد تحميل الصفحة لما يمسك (بيشتغل حتى لو الصفحة القديمة شغالة)
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      reg.update().catch(() => { });
+      setInterval(() => reg.update().catch(() => { }), 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') reg.update().catch(() => { });
+      });
+    }).catch(() => { });
+  });
 }
