@@ -129,3 +129,12 @@ html, body {
   background: linear-gradient(90deg,#8ce8a8,#2fbf6b);
   box-shadow: 0 0 6px rgba(47,191,107,.7); transition: width .3s;
 }
+
+.card.locked { filter: grayscale(.75) brightness(.94); opacity: .82; }
+.card.locked .price { background: #c9d6e2; color: #4b6274; }
+.card.locked .top::after {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 10V8a5 5 0 0110 0v2' stroke='%23fff' stroke-width='2.4' fill='none'/><rect x='4.5' y='10' width='15' height='11' rx='3' fill='%23fff'/></svg>") center/18px no-repeat;
+  opacity: .9;
+}
+.card .top { position: relative; }

@@ -278,6 +278,19 @@ const Scene = (() => {
       g.fillStyle = i % 3 ? 'rgba(150,96,64,.4)' : 'rgba(255,246,236,.55)';
       g.beginPath(); g.ellipse(px, py, 2.4 + (i % 3), 1.6 + (i % 2) * .6, i, 0, 6.2832); g.fill();
     }
+    // حبيبات رمل
+    for (let i = 0; i < 90; i++) {
+      const a = i * 2.399, rad = 8 + (i * 37) % 172;
+      const px = cx + Math.cos(a) * rad * 1.32, py = cy + Math.sin(a) * rad * .53;
+      g.fillStyle = i % 4 ? 'rgba(150,92,56,.16)' : 'rgba(255,246,232,.3)';
+      g.beginPath(); g.ellipse(px, py, 1.4 + (i % 3) * .7, 1 + (i % 2) * .5, a, 0, 6.2832); g.fill();
+    }
+    // خطوط حركة
+    for (let i = 0; i < 5; i++) {
+      const px = cx - 120 + i * 62, py = cy - 20 + (i % 3) * 54;
+      g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 2.2;
+      g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + 16, py - 3, px + 32, py + 1); g.stroke();
+    }
     // حواف تلج مداس
     for (let i = 0; i < 8; i++) {
       const t = i / 7;
@@ -936,7 +949,7 @@ const Scene = (() => {
     for (const i of order) {
       const q = st.queue[i]; if (!q) continue;
       const p = P.queue[i];
-      const sc = 1.02 + (i % 3) * .045;
+      const sc = 1.12 + (i % 3) * .04;
       drawPerson(g, p.x, p.y, K * sc, { el, eat: q.eat > 0, fish: false, pal: PALS[i % PALS.length] });
       drawPatience(g, p.x, p.y - 82 * K, K * .85, q.pat);
       if (q.need > 0) drawBubble(g, p.x, p.y - 106 * K, K * .78, el);

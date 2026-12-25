@@ -3,11 +3,11 @@
 const Game = (() => {
   const KEY = 'frostlake.v1';
   const UP = [
-    { id: 'fishSpeed', nm: 'سرعة الصيد', max: 8, base: 30, mul: 1.72, ic: 'rod' },
-    { id: 'machSpeed', nm: 'سرعة الماكينة', max: 8, base: 45, mul: 1.75, ic: 'gear' },
-    { id: 'price', nm: 'سعر الفيليه', max: 8, base: 60, mul: 1.8, ic: 'coin' },
-    { id: 'storage', nm: 'سعة المخزن', max: 6, base: 80, mul: 1.9, ic: 'box' },
-    { id: 'second', nm: 'ماكينة تانية', max: 3, base: 220, mul: 2.2, ic: 'machine' },
+    { id: 'fishSpeed', nm: 'سرعة الصيد', max: 8, base: 30, mul: 1.72, ic: 'rod', lv: 1 },
+    { id: 'machSpeed', nm: 'سرعة الماكينة', max: 8, base: 45, mul: 1.75, ic: 'gear', lv: 1 },
+    { id: 'price', nm: 'سعر الفيليه', max: 8, base: 60, mul: 1.8, ic: 'coin', lv: 2 },
+    { id: 'storage', nm: 'سعة المخزن', max: 6, base: 80, mul: 1.9, ic: 'box', lv: 2 },
+    { id: 'second', nm: 'ماكينة تانية', max: 3, base: 220, mul: 2.2, ic: 'machine', lv: 3 },
     { id: 'worker', nm: 'صياد تاني', max: 3, base: 180, mul: 2.1, ic: 'person' }
   ];
   const ICONS = {
@@ -120,6 +120,7 @@ const Game = (() => {
   function buy(id) {
     const u = UP.find(v => v.id === id);
     if (!u) return;
+    if (S.level < (u.lv || 1)) { toast('افتح المستوى ' + u.lv + ' الأول'); Sfx.no(); return; }
     if (upLvl(id) >= u.max) { toast('وصلت لآخر مستوى'); return; }
     const c = costOf(u);
     if (S.coins < c) { toast('محتاج ' + (c - S.coins) + ' عملة كمان'); Sfx.no(); return; }
@@ -198,9 +199,11 @@ const Game = (() => {
     for (const u of UP) {
       const c = cards[u.id]; if (!c) continue;
       const lv = upLvl(u.id), max = lv >= u.max, cost = costOf(u);
-      c.root.classList.toggle('can', !max && S.coins >= cost);
+      const lock = S.level < (u.lv || 1);
+      c.root.classList.toggle('locked', lock);
+      c.root.classList.toggle('can', !lock && !max && S.coins >= cost);
       c.root.classList.toggle('off', max);
-      c.price.textContent = max ? 'مكتمل' : fmt(cost);
+      c.price.textContent = lock ? 'مستوى ' + u.lv : (max ? 'مكتمل' : fmt(cost));
       c.price.classList.toggle('max', max);
       for (let i = 0; i < c.pips.length; i++) c.pips[i].classList.toggle('on', i < lv);
     }
