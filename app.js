@@ -9,7 +9,7 @@ function freshState() {
     res: { meat: 150, wood: 200, coal: 60, iron: 30 },
     b: { furnace: 1, shelter: 1, hunter: 1, sawmill: 1, coalmine: 0, smelter: 0, barracks: 0, infirmary: 0, tower: 0 },
     wall: 2,
-    jobs: { hunter: 2, sawmill: 2, coalmine: 0, smelter: 0 },
+    jobs: { hunter: 1, sawmill: 1, coalmine: 0, smelter: 0 },
     soldiers: 3,
     trainQ: 0, trainEnd: 0,
     queue: {},
