@@ -3,35 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#eaf6fd">
-<title>مخزن التلج · الصيادين</title>
+<meta name="theme-color" content="#bfe9ff">
+<title>بحيرة السمك · مخزن التلج</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
 <div id="app">
 
   <header id="hud">
-    <div class="pill level"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.95z" fill="#ffce3a" stroke="#d99b00" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="level">1</span></div>
-    <div class="pill coins"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffd23f" stroke="#c9900a" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#e0a800" stroke-width="1.8"/><path d="M12 9v6M10.4 10.4h2.4a1.6 1.6 0 010 3.2h-2.4" stroke="#a87400" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span id="coins">0</span></div>
-    <div class="pill fish"><svg class="ic" viewBox="0 0 24 24"><path d="M2.6 12c2.9-4.2 7.6-6.3 11.6-4.3 2 1 3.1 2.6 3.7 4.3-.6 1.7-1.7 3.3-3.7 4.3-4 2-8.7-.1-11.6-4.3z" fill="#ff8a3d" stroke="#d94f10" stroke-width="1.4"/><path d="M18 12l4-3.4v6.8z" fill="#ef5a17" stroke="#c9440c" stroke-width="1.2"/><circle cx="7.4" cy="11" r="1.5" fill="#fff"/></svg><span id="fish">0</span></div>
-    <div class="pill people"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#ffd3a6" stroke="#c98f5e" stroke-width="1.4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z" fill="#3f86ea" stroke="#1d55ad" stroke-width="1.4"/><path d="M7.6 6.4a4.4 4.4 0 018.8 0z" fill="#4f8ff0"/></svg><span id="served">0</span></div>
-    <button id="muteBtn" class="iconbtn" aria-label="صوت">🔊</button>
+    <div class="chip lvl">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffd23f" stroke="#c98a00" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+      <b id="level">1</b>
+    </div>
+    <div class="chip coins">
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="#ffcf3a" stroke="#b98200" stroke-width="2"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#e2a200" stroke-width="1.7"/><path d="M12 8.6v6.8" stroke="#8a5e00" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+      <b id="coins">0</b>
+    </div>
+    <div class="chip fish">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M2.4 12c3-4.4 7.8-6.4 11.9-4.3 2 1 3.2 2.7 3.8 4.3-.6 1.6-1.8 3.3-3.8 4.3-4.1 2.1-8.9.1-11.9-4.3z" fill="#ff8a3d" stroke="#c9430b" stroke-width="1.5"/><path d="M18.2 12l4.1-3.5v7z" fill="#ef5a17" stroke="#b93d08" stroke-width="1.2"/><circle cx="7.3" cy="10.9" r="1.5" fill="#fff"/></svg></span>
+      <b id="fillets">0</b>
+    </div>
+    <div class="chip raw">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M2.4 12c3-4.4 7.8-6.4 11.9-4.3 2 1 3.2 2.7 3.8 4.3-.6 1.6-1.8 3.3-3.8 4.3-4.1 2.1-8.9.1-11.9-4.3z" fill="#9fd4ff" stroke="#2f7fc4" stroke-width="1.5"/><path d="M18.2 12l4.1-3.5v7z" fill="#7bbcf0" stroke="#2f7fc4" stroke-width="1.2"/><circle cx="7.3" cy="10.9" r="1.5" fill="#fff"/></svg></span>
+      <b id="raw">0</b>
+    </div>
+    <button id="muteBtn" class="icbtn" aria-label="صوت">
+      <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="#2b4a63"/><path d="M15.5 9c1.4 1.7 1.4 4.3 0 6M18 6.5c2.6 3 2.6 8 0 11" stroke="#2b4a63" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg>
+    </button>
+    <div class="xpbar"><i id="xpfill"></i></div>
   </header>
 
   <main id="stage">
     <canvas id="scene"></canvas>
     <div id="toast"></div>
+    <div id="tut"><span>دوس على البحيرة تصطاد سمك</span><i></i></div>
   </main>
 
   <footer id="dock">
-    <button id="upBtn" class="mainbtn">طوّر الماكينة</button>
-    <p class="tip">١ اصطاد من البحيرة &nbsp;·&nbsp; ٢ شغّل الماكينة &nbsp;·&nbsp; ٣ اطعم الناجين</p>
+    <div id="cards"></div>
   </footer>
 
 </div>
-<script src="scene.js?v=22"></script>
-<script src="game.js?v=22"></script>
+<script src="scene.js?v=31"></script>
+<script src="game.js?v=31"></script>
 </body>
 </html>

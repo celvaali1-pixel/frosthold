@@ -5,81 +5,127 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
-  margin: 0; padding: 0; height: 100%; overflow: hidden;
-  background: #eaf6fd;
-  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-  user-select: none; -webkit-user-select: none;
-  touch-action: manipulation;
+  margin: 0; height: 100%; overflow: hidden;
+  font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  background: #d9eefb; color: #12303f;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
 }
 #app {
-  height: 100vh; height: 100dvh;
-  display: flex; flex-direction: column;
+  height: 100vh; height: 100dvh; display: flex; flex-direction: column;
   padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* ---------- HUD ---------- */
+/* ================= الشريط العلوي ================= */
 #hud {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 10px 7px;
+  background: linear-gradient(#ffffff 0%, #eef8ff 100%);
+  box-shadow: 0 4px 14px rgba(40,90,130,.16), inset 0 -2px 0 rgba(180,214,238,.55);
+  position: relative; z-index: 6;
+}
+.chip {
   display: flex; align-items: center; gap: 6px;
-  padding: 8px 10px 6px;
-  background: linear-gradient(#ffffff, #f2fbff);
-  box-shadow: 0 3px 10px rgba(90,140,180,.14);
-  position: relative; z-index: 5;
+  padding: 5px 11px 5px 8px; border-radius: 14px;
+  font-weight: 900; font-size: 16px; line-height: 1;
+  background: linear-gradient(#ffffff, #eaf4ff);
+  border: 1.5px solid #c9e0f3;
+  box-shadow: 0 2px 0 #c9dcec, 0 3px 7px rgba(50,100,140,.12);
+  font-variant-numeric: tabular-nums;
 }
-.pill {
-  display: flex; align-items: center; gap: 5px;
-  padding: 5px 11px 5px 9px; border-radius: 999px;
-  font-weight: 900; font-size: 16px; color: #123a52;
-  background: #eaf6ff; border: 2px solid #cfe9f9;
-  min-width: 0;
+.chip .ic { width: 21px; height: 21px; display: block; flex: none; }
+.chip .ic svg { width: 100%; height: 100%; display: block; }
+.chip.lvl { background: linear-gradient(#fff8e2, #ffeab8); border-color: #f3d489; box-shadow: 0 2px 0 #e6c470, 0 3px 7px rgba(150,110,20,.15); color: #7a5100; }
+.chip.coins { background: linear-gradient(#fffaea, #ffeec2); border-color: #f2d78d; box-shadow: 0 2px 0 #e3c477, 0 3px 7px rgba(150,110,20,.14); color: #7a5100; }
+.chip.fish { background: linear-gradient(#fff4ec, #ffe2cf); border-color: #f6c6a2; box-shadow: 0 2px 0 #e5ab84, 0 3px 7px rgba(150,80,30,.14); color: #8a3c0c; }
+.chip.raw { background: linear-gradient(#f2f9ff, #dcefff); border-color: #b7d8f2; box-shadow: 0 2px 0 #a8cae4, 0 3px 7px rgba(40,90,140,.14); color: #1d4e7a; }
+.chip.bump { animation: bump .32s ease; }
+@keyframes bump { 0%{transform:scale(1)} 40%{transform:scale(1.14)} 100%{transform:scale(1)} }
+.icbtn {
+  margin-inline-start: auto; width: 36px; height: 36px; flex: none;
+  border-radius: 12px; border: 1.5px solid #c9e0f3; cursor: pointer;
+  background: linear-gradient(#ffffff, #eaf4ff);
+  box-shadow: 0 2px 0 #c9dcec, 0 3px 7px rgba(50,100,140,.12);
+  display: flex; align-items: center; justify-content: center;
 }
-.pill .ic { width: 19px; height: 19px; display: block; flex: none; }
-.pill.coins { background: #fff6d9; border-color: #ffe08a; color: #8a5a00; }
-.pill.fish { background: #fff0e6; border-color: #ffd0ad; color: #a5400d; }
-.pill.raw { background: #eef4ff; border-color: #cfe0ff; color: #24478f; }
-.pill.raw.empty { opacity: .55; }
-.pill.level { background: #e7fbff; border-color: #a9e9f7; color: #0a6f85; }
-#coins, #fish, #raw, #level { font-variant-numeric: tabular-nums; }
-.iconbtn {
-  margin-inline-start: auto;
-  width: 34px; height: 34px; border-radius: 50%; border: 2px solid #cfe9f9;
-  background: #fff; font-size: 15px; line-height: 1; cursor: pointer;
-}
+.icbtn svg { width: 20px; height: 20px; }
+.icbtn:active { transform: translateY(1px); box-shadow: 0 1px 0 #c9dcec; }
 
-/* ---------- المشهد ---------- */
+/* ================= المشهد ================= */
 #stage { position: relative; flex: 1 1 auto; min-height: 0; }
 #scene { display: block; width: 100%; height: 100%; }
 
 #toast {
-  position: absolute; top: 12px; left: 50%; transform: translate(-50%, -14px);
-  background: rgba(18,42,60,.9); color: #fff;
-  font-weight: 800; font-size: 14px; padding: 8px 16px; border-radius: 999px;
-  opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
-  white-space: nowrap; max-width: 92%;
+  position: absolute; top: 10px; left: 50%; transform: translate(-50%, -12px);
+  background: rgba(14,42,60,.92); color: #fff; font-weight: 800; font-size: 13.5px;
+  padding: 7px 15px; border-radius: 999px; opacity: 0; pointer-events: none;
+  transition: opacity .18s, transform .18s; white-space: nowrap; max-width: 94%;
+  box-shadow: 0 6px 18px rgba(10,40,60,.3);
 }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* ---------- الشريط السفلي ---------- */
+#tut {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); pointer-events: none;
+  display: none; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.96); border: 2px solid #ffd166;
+  color: #6b4a00; font-weight: 900; font-size: 13px;
+  padding: 8px 14px; border-radius: 14px; white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(20,60,90,.22);
+  animation: floaty 1.6s ease-in-out infinite;
+}
+#tut.on { display: flex; }
+@keyframes floaty { 0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,-5px)} }
+
+/* ================= لوحة التطوير ================= */
 #dock {
-  padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
-  background: linear-gradient(#ffffff, #eef9ff);
-  box-shadow: 0 -3px 14px rgba(90,140,180,.14);
-  position: relative; z-index: 5;
+  padding: 8px 10px calc(9px + env(safe-area-inset-bottom));
+  background: linear-gradient(#f4fbff, #dceefb);
+  box-shadow: 0 -4px 16px rgba(40,90,130,.16), inset 0 2px 0 rgba(255,255,255,.8);
+  position: relative; z-index: 6;
 }
-.mainbtn {
-  width: 100%; padding: 14px 16px; border: none; border-radius: 16px;
-  font-family: inherit; font-weight: 900; font-size: 17px; color: #fff;
-  background: linear-gradient(#7fc2ff, #2f79d8);
-  box-shadow: 0 5px 0 #1d5aa8, 0 8px 16px rgba(30,90,160,.28);
-  cursor: pointer; transition: transform .08s;
+#cards {
+  display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
+  padding: 2px 2px 4px; scrollbar-width: none;
 }
-.mainbtn:active { transform: translateY(2px); box-shadow: 0 3px 0 #1d5aa8; }
-.mainbtn.can {
-  background: linear-gradient(#8ef2b0, #21a95e);
-  box-shadow: 0 5px 0 #15804a, 0 8px 16px rgba(20,140,80,.3);
+#cards::-webkit-scrollbar { display: none; }
+.card {
+  flex: 0 0 118px; border-radius: 15px; padding: 0 0 8px; overflow: hidden;
+  background: linear-gradient(#ffffff, #f2f8fd);
+  border: 1.5px solid #cbe2f2;
+  box-shadow: 0 3px 0 #c2d8e8, 0 6px 14px rgba(40,90,130,.14);
+  cursor: pointer; position: relative; transition: transform .08s;
 }
-.mainbtn.can:active { box-shadow: 0 3px 0 #15804a; }
-.tip {
-  margin: 7px 2px 0; text-align: center; font-size: 11.5px;
-  font-weight: 700; color: #6d8ba0;
+.card:active { transform: translateY(2px); box-shadow: 0 1px 0 #c2d8e8; }
+.card .top {
+  display: flex; align-items: center; justify-content: center;
+  height: 40px; background: linear-gradient(#8fc6ff, #4a8fe0);
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
+}
+.card .top svg { width: 24px; height: 24px; }
+.card .nm { font-size: 11.5px; font-weight: 900; text-align: center; padding: 5px 6px 2px; color: #16394f; line-height: 1.25; }
+.card .lv { display: flex; justify-content: center; gap: 3px; padding: 2px 0 4px; }
+.card .lv i { width: 7px; height: 7px; border-radius: 50%; background: #cfe1ee; }
+.card .lv i.on { background: #ffc53d; box-shadow: 0 0 0 1px #d99b00 inset; }
+.card .price {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  margin: 0 8px; padding: 4px 0; border-radius: 9px;
+  font-size: 12.5px; font-weight: 900;
+  background: #fff6d8; color: #7a5100; border: 1.5px solid #f0d78e;
+}
+.card .price.max { background: #eef6ff; color: #6b8ca3; border-color: #d3e5f2; }
+.card.off { filter: grayscale(.55) brightness(.99); opacity: .82; }
+.card.can .price { background: #dcffe6; color: #12723c; border-color: #8fdcae; }
+.card.can { box-shadow: 0 3px 0 #b7ddc7, 0 6px 16px rgba(20,120,70,.2); }
+.card.can .top { background: linear-gradient(#9df0bb, #2aa763); }
+
+/* شريط التقدم للمستوى */
+#hud { position: relative; }
+.xpbar {
+  position: absolute; left: 12px; right: 12px; bottom: -5px; height: 5px;
+  border-radius: 99px; background: rgba(20,60,90,.16); overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(10,40,60,.2);
+}
+.xpbar i {
+  display: block; height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg,#8ce8a8,#2fbf6b);
+  box-shadow: 0 0 6px rgba(47,191,107,.7); transition: width .3s;
 }
