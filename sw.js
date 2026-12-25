@@ -1,8 +1,10 @@
-const VER = 'frosthold-2026-12-25-12';
-const ASSETS = ['./','index.html','style.css?v=35','scene.js?v=35','game.js?v=35','Cairo.woff2','icon-192.png','icon-512.png','manifest.webmanifest'];
+const VER = 'frosthold-2026-12-25-13';
+const ASSETS = ['./','index.html','style.css?v=36','scene.js?v=36','game.js?v=36','Cairo.woff2','icon-192.png','icon-512.png','manifest.webmanifest'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VER).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()).catch(() => { }));
+  // cache:'reload' عشان نجيب الملفات من الشبكة مش من كاش المتصفح (جيت هاب بيعمل كاش 10 دقايق)
+  const REQS = ASSETS.map(u => new Request(u, { cache: 'reload' }));
+  e.waitUntil(caches.open(VER).then(c => c.addAll(REQS)).then(() => self.skipWaiting()).catch(() => { }));
 });
 
 self.addEventListener('activate', e => {
